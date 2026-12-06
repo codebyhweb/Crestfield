@@ -142,7 +142,7 @@ if (!function_exists('cms_emit_robots_txt')) {
             $lines[] = 'Disallow: ' . $prefix . '/';
             $lines[] = 'Disallow: ' . $prefix;
         }
-        foreach (['/hweb.php', '/migrate.php', '/*.sql$', '/*.log$', '/*.env$', '/error_log.txt'] as $blocked) {
+        foreach (['/deploy.php', '/migrate.php', '/*.sql$', '/*.log$', '/*.env$', '/error_log.txt'] as $blocked) {
             $lines[] = 'Disallow: ' . $blocked;
         }
         $lines[] = '';

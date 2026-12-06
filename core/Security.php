@@ -890,7 +890,7 @@ if (!defined('SECURITY_LOADED')) {
     function security_csrf_exempt_paths(): array
     {
         return [
-            '/hweb.php',                            // H-Web sync bridge (delete this line to guard)
+            '/deploy.php',                            //  sync bridge (delete this line to guard)
             '/manage/finance/paystack-webhook.php', // payment provider callback
             '/paystack/webhook',
         ];
