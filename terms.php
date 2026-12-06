@@ -18,7 +18,7 @@ render_public_page_hero(
             <div class="prose prose-green max-w-none text-slate-600 space-y-6">
                 <div>
                     <h2 class="text-2xl font-semibold text-green-900 mb-3">1. Acceptance of Terms</h2>
-                    <p class="leading-relaxed">By accessing and using the OGWNPS website and portals, you agree to comply with and be bound by these Terms of Service. If you do not agree with any part of these terms, you should not use our services.</p>
+                    <p class="leading-relaxed">By accessing and using the CFC website and portals, you agree to comply with and be bound by these Terms of Service. If you do not agree with any part of these terms, you should not use our services.</p>
                 </div>
                 <div>
                     <h2 class="text-2xl font-semibold text-green-900 mb-3">2. User Accounts</h2>
@@ -40,11 +40,11 @@ render_public_page_hero(
                 </div>
                 <div>
                     <h2 class="text-2xl font-semibold text-green-900 mb-3">5. Intellectual Property</h2>
-                    <p class="leading-relaxed">All content on the OGWNPS website — including text, graphics, logos, and software — is the property of OGWNPS and is protected by Nigerian intellectual property laws. Unauthorised reproduction or distribution is prohibited.</p>
+                    <p class="leading-relaxed">All content on the CFC website — including text, graphics, logos, and software — is the property of CFC and is protected by Nigerian intellectual property laws. Unauthorised reproduction or distribution is prohibited.</p>
                 </div>
                 <div>
                     <h2 class="text-2xl font-semibold text-green-900 mb-3">6. Limitation of Liability</h2>
-                    <p class="leading-relaxed">OGWNPS shall not be liable for any indirect, incidental, or consequential damages arising from the use or inability to use our services, including loss of data or interruption of service.</p>
+                    <p class="leading-relaxed">CFC shall not be liable for any indirect, incidental, or consequential damages arising from the use or inability to use our services, including loss of data or interruption of service.</p>
                 </div>
                 <div>
                     <h2 class="text-2xl font-semibold text-green-900 mb-3">7. Modifications</h2>

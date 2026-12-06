@@ -481,7 +481,7 @@ function checkMaintenanceMode(){
         header('Retry-After: 3600'); // Suggest retry in 1 hour
 
         // Render maintenance view directly
-        $school_name = getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'OGWNPS');
+        $school_name = getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'CFC');
         // We use absolute path to ensure it works from any subdirectory
         $maintenanceFile = __DIR__ . '/../maintenance.php';
         if (file_exists($maintenanceFile)) {

@@ -75,7 +75,7 @@ $paymentDate = $p->payment_date ?? $p->created_at ?? null;
 
 <div class="receipt-container" style="margin-top:24px;">
     <?php
-    $schoolName = getSetting('school_name', 'Oviajul Godswisdom School Limited');
+    $schoolName = getSetting('school_name', 'Crestfield College Limited');
     $schoolAddress = getSetting('school_address', '');
     ?>
     <div style="text-align:center;margin-bottom:32px;">

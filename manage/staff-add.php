@@ -75,7 +75,7 @@ render_header("Add Staff Member");
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="space-y-2">
                             <label class="text-xs text-slate-400 font-medium ">Email Address</label>
-                            <input type="email" name="email" required placeholder="email@OGWNPS.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary/50 outline-none transition-all h-[45px]">
+                            <input type="email" name="email" required placeholder="email@CFC.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary/50 outline-none transition-all h-[45px]">
                         </div>
                         <div class="space-y-2">
                             <label class="text-xs text-slate-400 font-medium ">Phone Number</label>

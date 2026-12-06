@@ -278,7 +278,7 @@ render_header("System Settings");
                             </div>
                             <div class="flex flex-col gap-2">
                                 <label class="text-[10px] font-medium text-slate-500 tracking-wider">School Short Name / Acronym</label>
-                                <input type="text" name="settings[school_short_name]" value="<?php echo htmlspecialchars($settings['school_short_name'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" maxlength="20" placeholder="OGWNPS" class="w-full h-[46px] bg-slate-50 border border-slate-100 rounded-15 px-4 text-sm text-slate-700 outline-none focus:border-primary/30 transition-all">
+                                <input type="text" name="settings[school_short_name]" value="<?php echo htmlspecialchars($settings['school_short_name'] ?? '', ENT_QUOTES, 'UTF-8'); ?>" maxlength="20" placeholder="CFC" class="w-full h-[46px] bg-slate-50 border border-slate-100 rounded-15 px-4 text-sm text-slate-700 outline-none focus:border-primary/30 transition-all">
                             </div>
                             <div class="flex flex-col gap-2">
                                 <label class="text-[10px] font-medium text-slate-500 tracking-wider">Year Founded</label>
@@ -722,7 +722,7 @@ render_header("System Settings");
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                             <div class="space-y-2">
                                 <label class="text-[10px] font-medium text-slate-500 tracking-wider">Proprietors Name</label>
-                                <input type="text" name="settings[landing_proprietors_name]" value="<?php echo htmlspecialchars($settings['landing_proprietors_name'] ?? 'Mr and Mrs Juliana Oviam Ahonsi', ENT_QUOTES, 'UTF-8'); ?>" placeholder="Mr and Mrs Juliana Oviam Ahonsi" class="w-full h-[46px] bg-slate-50 border border-slate-100 rounded-15 px-4 text-sm text-slate-700 outline-none">
+                                <input type="text" name="settings[landing_proprietors_name]" value="<?php echo htmlspecialchars($settings['landing_proprietors_name'] ?? 'Mr and Mrs A. Okafor', ENT_QUOTES, 'UTF-8'); ?>" placeholder="Mr and Mrs A. Okafor" class="w-full h-[46px] bg-slate-50 border border-slate-100 rounded-15 px-4 text-sm text-slate-700 outline-none">
                             </div>
                             <div class="space-y-2">
                                 <label class="text-[10px] font-medium text-slate-500 tracking-wider">Hero Photo</label>

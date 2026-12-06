@@ -18,7 +18,7 @@ render_public_page_hero(
             <div class="prose prose-green max-w-none text-slate-600 space-y-6">
                 <div>
                     <h2 class="text-2xl font-semibold text-green-900 mb-3">1. Introduction</h2>
-                    <p class="leading-relaxed">OGWNPS ("we", "our", "us") is committed to protecting the privacy of our students, parents, staff, and website visitors. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.</p>
+                    <p class="leading-relaxed">CFC ("we", "our", "us") is committed to protecting the privacy of our students, parents, staff, and website visitors. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.</p>
                 </div>
                 <div>
                     <h2 class="text-2xl font-semibold text-green-900 mb-3">2. Information We Collect</h2>
@@ -65,7 +65,7 @@ render_public_page_hero(
                 <div>
                     <h2 class="text-2xl font-semibold text-green-900 mb-3">7. Contact Us</h2>
                     <p class="leading-relaxed">If you have any questions about this Privacy Policy or wish to exercise your data protection rights, please contact our Data Protection Officer:</p>
-                    <p class="mt-2"><strong>Email:</strong> privacy@OGWNPS.com<br><strong>Phone:</strong> +234 800 000 0000<br><strong>Address:</strong> Dutse Baupma, Abuja, Nigeria.</p>
+                    <p class="mt-2"><strong>Email:</strong> privacy@CFC.com<br><strong>Phone:</strong> +234 800 000 0000<br><strong>Address:</strong> 14 Harmony Avenue, Lagos, Nigeria.</p>
                 </div>
             </div>
         </div>

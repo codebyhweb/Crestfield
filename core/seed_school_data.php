@@ -1,6 +1,6 @@
 <?php
 /**
- * Institutional School Data Seeder for Oviajul God's Wisdom School
+ * Institutional School Data Seeder for Crestfield College
  * Academic Session: 2026/2027 (First Term)
  * 100% Dynamic Schema Adaptation (Zero SQL column failure guarantee)
  *
@@ -614,7 +614,7 @@ function seedClassStudents($pdo, $className, $studentsList, &$studentCounter, &$
             if (!$parentInternalId) {
                 $parentIdStr = sprintf('PAR%04d', $parentCounter++);
                 $pUsername = strtolower($parentIdStr);
-                $pEmail = $pUsername . '@ogwnps.edu.ng';
+                $pEmail = $pUsername . '@cfc.edu.ng';
 
                 $pRow = [];
                 if (in_array('full_name', $parCols, true)) $pRow['full_name'] = $pName;
@@ -627,7 +627,7 @@ function seedClassStudents($pdo, $className, $studentsList, &$studentCounter, &$
                 if (in_array('parent_id', $parCols, true)) $pRow['parent_id'] = $parentIdStr;
                 if (in_array('username', $parCols, true))  $pRow['username'] = $pUsername;
                 if (in_array('gender', $parCols, true))    $pRow['gender'] = 'Other';
-                if (in_array('address', $parCols, true))   $pRow['address'] = ($address !== '' ? $address : 'Dutse Baupma, Abuja');
+                if (in_array('address', $parCols, true))   $pRow['address'] = ($address !== '' ? $address : '14 Harmony Avenue, Lagos');
 
                 $pCols = array_keys($pRow);
                 $pVals = array_map(fn($k) => ':' . $k, $pCols);
@@ -652,7 +652,7 @@ function seedClassStudents($pdo, $className, $studentsList, &$studentCounter, &$
         }
 
         $conData = [':sid' => $studentInternalId];
-        if (in_array('residential_address', $conCols, true)) $conData[':addr'] = ($address !== '' ? $address : 'Dutse Baupma, Abuja');
+        if (in_array('residential_address', $conCols, true)) $conData[':addr'] = ($address !== '' ? $address : '14 Harmony Avenue, Lagos');
         if (in_array('religion', $conCols, true))            $conData[':rel']  = ($religion !== '' ? $religion : 'Christianity');
         $insContact->execute($conData);
 

@@ -130,10 +130,10 @@ try {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
     $brandingSettings = [
-        'school_name'            => "Oviajul God's Wisdom School",
-        'school_short_name'      => 'OGWNPS',
+        'school_name'            => "Crestfield College",
+        'school_short_name'      => 'CFC',
         'school_motto'           => 'God gives wisdom we impact lives together',
-        'school_address'         => 'Dutse Baupma, Abuja',
+        'school_address'         => '14 Harmony Avenue, Lagos',
         'school_level'           => 'Nursery & Primary',
         'school_logo'            => 'school_logo.png',
         'portal_logo_url'        => '/assets/img/logo.png',
@@ -157,7 +157,7 @@ try {
     foreach ($brandingSettings as $k => $v) {
         $stmt->execute([':k' => $k, ':v' => $v, ':v2' => $v]);
     }
-    logMsg("System settings & school branding (OGWNPS) configured.", "success");
+    logMsg("System settings & school branding (CFC) configured.", "success");
 
     // Ensure table columns are properly sized on production (prevents Warning 1265 Data truncated)
     try {
@@ -476,7 +476,7 @@ try {
         $uuid = bin2hex(random_bytes(18));
         $hashedPass = password_hash('Hawwal771.com', PASSWORD_DEFAULT);
         $stmt = $pdo->prepare("INSERT INTO admins (uuid, username, password, full_name, email) VALUES (?, ?, ?, ?, ?)");
-        $stmt->execute([$uuid, 'admin', $hashedPass, 'Super Admin', 'admin@ogwnps.edu.ng']);
+        $stmt->execute([$uuid, 'admin', $hashedPass, 'Super Admin', 'admin@cfc.edu.ng']);
         logMsg("Default admin created: Username: admin | Password: Hawwal771.com", "warn");
     } else {
         logMsg("Administrator accounts verified.", "info");
@@ -563,7 +563,7 @@ try {
 if (!$isCli) {
 ?>
     <div class="footer">
-        <span style="font-size:12px; opacity:0.7;">Oviajul God's Wisdom Nursery &amp; Primary School</span>
+        <span style="font-size:12px; opacity:0.7;">Crestfield Nursery &amp; Primary School</span>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <a href="/migrate?force=1" class="btn" style="background:#082956; color:#FDC801; border:1px solid #FDC801;" onclick="return confirm('Re-run every migration even if already applied? Only do this if you know the files are safe to repeat.')">&#x21bb; Force Re-run All</a>
             <a href="/migrate?seed=1" class="btn" style="background:#082956; color:#FDC801; border:1px solid #FDC801;" onclick="return confirm('Clear previous records and seed all 326 students into 2026/2027?')">&#x21bb; Clear &amp; Seed 326 Pupils</a>

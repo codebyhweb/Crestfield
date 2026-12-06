@@ -293,7 +293,7 @@ if (!class_exists('SmtpMailer')) {
             }
             $headers[] = 'Message-ID: <' . bin2hex(random_bytes(16)) . '@' . $domain . '>';
             $headers[] = 'MIME-Version: 1.0';
-            $headers[] = 'X-Mailer: OGWNPS Portal';
+            $headers[] = 'X-Mailer: CFC Portal';
             $headers[] = 'Content-Type: multipart/alternative; boundary="' . $boundary . '"';
 
             $body  = implode("\r\n", $headers) . "\r\n\r\n";

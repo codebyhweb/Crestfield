@@ -265,7 +265,7 @@ if ($classTeacherName !== '') {
     $classTeacherName = trim((string) ($row->n ?? ''));
 }
 
-$schoolName  = getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'OGWNPS');
+$schoolName  = getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'CFC');
 $schoolMotto = getSetting('school_motto', '');
 
 $termOrder     = ['First Term', 'Second Term', 'Third Term'];

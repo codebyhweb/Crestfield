@@ -39,9 +39,9 @@ if (isset($_GET['template'])) {
         'blood_group', 'genotype', 'allergies',
         'admission_no', 'admission_year', 'arm', 'session',
     ]);
-    $csvWrite($out, ['Garba Raheemah Chizavam', 'Pre Nursery', 'Female', '11/02/2025', 'Mr & Mrs Garba', '09134881324', 'Christianity', 'Dutse Baupma, Abuja', 'FCT', 'Bwari', 'O+', 'AA', '', '', '', '', '']);
-    $csvWrite($out, ['Johnson Eucharia', 'Pre Nursery', 'Female', '24/11/2024', 'Mr & Mrs Johnson', '08132827525', 'Christianity', 'Dutse Baupma, Abuja', 'FCT', 'Bwari', 'A+', 'AS', 'Peanuts', '', '', 'A', '']);
-    $csvWrite($out, ['Kabiru Abduwasiu', 'Pre Nursery', 'Male', '26/03/2023', 'Mr & Mrs Kabiru', '07051719386', 'Islam', 'Dutse Baupma, Abuja', 'Kaduna', 'Zaria', '', '', '', '', '', '', '']);
+    $csvWrite($out, ['Garba Raheemah Chizavam', 'Pre Nursery', 'Female', '11/02/2025', 'Mr & Mrs Garba', '09134881324', 'Christianity', '14 Harmony Avenue, Lagos', 'FCT', 'Bwari', 'O+', 'AA', '', '', '', '', '']);
+    $csvWrite($out, ['Johnson Eucharia', 'Pre Nursery', 'Female', '24/11/2024', 'Mr & Mrs Johnson', '08132827525', 'Christianity', '14 Harmony Avenue, Lagos', 'FCT', 'Bwari', 'A+', 'AS', 'Peanuts', '', '', 'A', '']);
+    $csvWrite($out, ['Kabiru Abduwasiu', 'Pre Nursery', 'Male', '26/03/2023', 'Mr & Mrs Kabiru', '07051719386', 'Islam', '14 Harmony Avenue, Lagos', 'Kaduna', 'Zaria', '', '', '', '', '', '', '']);
     fclose($out);
     exit();
 }

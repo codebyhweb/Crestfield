@@ -76,7 +76,7 @@ global $portalTheme;
 if (empty($portalTheme) && function_exists('portal_shell_theme')) {
     $portalTheme = portal_shell_theme();
 }
-$siteName       = $portalTheme['site_name'] ?? getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'OGWNPS');
+$siteName       = $portalTheme['site_name'] ?? getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'CFC');
 $currentSession = $portalTheme['current_session'] ?? (date('Y') . '/' . (date('Y') + 1));
 $currentTerm    = $portalTheme['current_term'] ?? 'First Term';
 $staffName      = trim((string) ($_SESSION['staff_name'] ?? 'Educator'));

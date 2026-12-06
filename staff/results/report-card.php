@@ -203,7 +203,7 @@ if ($ctId > 0) {
 }
 
 $principalSig = signatory('principal');
-$schoolName   = getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'OGWNPS');
+$schoolName   = getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'CFC');
 $schoolMotto  = getSetting('school_motto', '');
 $photoUrl     = passport_url((string) ($student->passport ?? ''));
 

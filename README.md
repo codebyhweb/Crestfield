@@ -1,4 +1,4 @@
-# HWEB School
+# Crestfield College
 
 > Complete secondary school management — admissions to results to fees.
 
@@ -31,7 +31,7 @@ fee invoices and the parent portal.
 ## Project Structure
 
 ```
-hwebschool/
+crestfield/
 ├── `admission/`, `staff/`, `student/`, `parent/`, `manage/` — role areas
 ├── `core/` — framework core
 ├── `ajax/` — async endpoints
@@ -41,7 +41,7 @@ hwebschool/
 ## Getting Started
 
 ```bash
-git clone https://github.com/codebyhweb/hwebschool
+git clone https://github.com/codebyhweb/crestfield
 ```
 
 ```

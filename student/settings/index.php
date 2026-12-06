@@ -171,7 +171,7 @@ student_page_header(
                     <div>
                         <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">School Email (locked)</label>
                         <div class="w-full bg-[#f7f8fa] border border-[#E6E8EC] rounded-xl px-4 py-3 text-[13px] text-[#9aa3b0]">
-                            <?php echo htmlspecialchars((string) ($student->username ?? ''), ENT_QUOTES, 'UTF-8'); ?>@ogwnps.edu.ng
+                            <?php echo htmlspecialchars((string) ($student->username ?? ''), ENT_QUOTES, 'UTF-8'); ?>@cfc.edu.ng
                         </div>
                     </div>
                 </div>

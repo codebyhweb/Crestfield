@@ -652,8 +652,8 @@ if ($remarkText === '') {
 /* Grade → points, for the optional GPA-style footer. */
 $gradePoints = ['A' => 5, 'B' => 4, 'C' => 3, 'D' => 2, 'E' => 1, 'F' => 0];
 
-$schoolName   = getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'OGWNPS');
-$schoolAbbr   = getSetting('school_short_name', 'OGWNPS');
+$schoolName   = getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'CFC');
+$schoolAbbr   = getSetting('school_short_name', 'CFC');
 $schoolMotto  = getSetting('school_motto', 'Excellence through learning');
 $schoolPhone  = getSetting('school_phone', '');
 $schoolEmail  = getSetting('school_email', '');

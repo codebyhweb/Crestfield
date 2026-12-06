@@ -116,7 +116,7 @@ global $portalTheme;
 if (empty($portalTheme) && function_exists('portal_shell_theme')) {
     $portalTheme = portal_shell_theme();
 }
-$siteName       = $portalTheme['site_name'] ?? getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'OGWNPS');
+$siteName       = $portalTheme['site_name'] ?? getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : 'CFC');
 $studentName    = trim((string) ($student->full_name ?? ($_SESSION['student_name'] ?? 'Student')));
 $studentCode    = trim((string) ($student->student_id ?? ($student->admission_no ?? 'N/A')));
 $studentClass   = trim((string) (($student->class_name ?? 'Class') . ' ' . ($student->arm ?? '')));

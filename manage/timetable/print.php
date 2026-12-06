@@ -345,7 +345,7 @@ foreach($entries as $e) { $grid[$e->slot_id][$e->day_of_week] = $e; }
         <!-- Footer -->
         <div class="p-8 bg-slate-50 flex justify-between items-center border-t-2 border-slate-900">
              <div class="text-[9px] font-medium text-slate-500 tracking-widest">
-                 System Generated • <?php echo htmlspecialchars(getSetting('school_short_name', 'OGWNPS'), ENT_QUOTES, 'UTF-8'); ?> Institutional OS
+                 System Generated • <?php echo htmlspecialchars(getSetting('school_short_name', 'CFC'), ENT_QUOTES, 'UTF-8'); ?> Institutional OS
              </div>
              <div class="text-[9px] font-semibold text-slate-900 tracking-widest italic">
                  Official Class Schedule

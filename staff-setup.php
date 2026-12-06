@@ -105,7 +105,7 @@ $say = static function (string $line = '') {
     @flush();
 };
 
-$say("=== OGWNPS staff setup ===");
+$say("=== CFC staff setup ===");
 $say("  mode   : " . ($isCli ? 'CLI' : 'web'));
 $say("  reset  : " . ($doReset ? 'YES — all staff data will be deleted' : 'no'));
 $say("  seed   : " . ($doSeed ? 'yes' : 'no'));

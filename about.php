@@ -4,11 +4,11 @@ require_once __DIR__ . '/includes/site_identity.php';
 $pageTitle = 'About Us';
 $_id = site_identity();
 $seoTitle = 'About ' . $_id['name'] . ' – Heritage, Mission & Proprietors';
-$seoDescription = 'Learn the story of ' . $_id['name'] . ': founded ' . ($_id['founded_year'] !== '' ? 'in ' . $_id['founded_year'] : 'by Mr and Mrs Juliana Oviam Ahonsi') . ' in ' . ($_id['address'] !== '' ? $_id['address'] : 'Abuja') . '. Our mission is to develop the total child academically, morally, socially, emotionally, spiritually and physically.';
+$seoDescription = 'Learn the story of ' . $_id['name'] . ': founded ' . ($_id['founded_year'] !== '' ? 'in ' . $_id['founded_year'] : 'by Mr and Mrs A. Okafor') . ' in ' . ($_id['address'] !== '' ? $_id['address'] : 'Abuja') . '. Our mission is to develop the total child academically, morally, socially, emotionally, spiritually and physically.';
 $seoPath = '/about';
 $seoKeywords = ['about ' . $_id['name'], 'school proprietors Abuja', 'school mission and vision', 'Christian school Abuja', 'school history Nigeria'];
 $seoFaq = [
-    ['q' => 'Who founded ' . $_id['name'] . '?', 'a' => 'The school was founded by proprietors Mr and Mrs Juliana Oviam Ahonsi as a calling dedicated to developing the total child.'],
+    ['q' => 'Who founded ' . $_id['name'] . '?', 'a' => 'The school was founded by proprietors Mr and Mrs A. Okafor as a calling dedicated to developing the total child.'],
     ['q' => 'What is the mission of the school?', 'a' => 'To develop the total child to their full potential academically, morally, socially, emotionally, spiritually and physically.'],
     ['q' => 'Where is the campus located?', 'a' => 'The campus is at ' . ($_id['address'] !== '' ? $_id['address'] : 'Abuja, Nigeria') . '.'],
 ];
@@ -34,11 +34,11 @@ render_public_page_hero(
                     Our Heritage &amp; Foundation
                 </span>
                 <h2 class="font-serif text-[clamp(26px,3vw,38px)] font-bold text-brand-blue leading-tight mb-5">
-                    Founded on 8th September 2008 by Mr and Mrs Juliana Oviam Ahonsi
+                    Founded on 8th September 2008 by Mr and Mrs A. Okafor
                 </h2>
                 <div class="space-y-4 text-[15.5px] leading-relaxed text-[#5a6678]">
                     <p>
-                        <strong>Oviajul God's Wisdom School</strong> was founded on <span class="text-brand-blue font-semibold">8th September 2008</span> in Dutse Baupma, Abuja, by proprietors <strong>Mr and Mrs Juliana Oviam Ahonsi</strong>.
+                        <strong>Crestfield College</strong> was founded on <span class="text-brand-blue font-semibold">8th September 2008</span> in 14 Harmony Avenue, Lagos, by proprietors <strong>Mr and Mrs A. Okafor</strong>.
                     </p>
                     <p>
                         What started as a calling rather than a mere commercial business has progressively grown from nursery and primary education into a thriving secondary school. The school was established to provide sound, disciplined, and godly education to every child in our community regardless of background.
@@ -58,7 +58,7 @@ render_public_page_hero(
                         <div class="text-[11px] text-[#5a6678] uppercase tracking-wider font-semibold">Academic Range</div>
                     </div>
                     <div>
-                        <div class="font-serif text-2xl sm:text-3xl font-bold text-brand-blue">Dutse Baupma</div>
+                        <div class="font-serif text-2xl sm:text-3xl font-bold text-brand-blue">Harmony Avenue</div>
                         <div class="text-[11px] text-[#5a6678] uppercase tracking-wider font-semibold">Abuja, Nigeria</div>
                     </div>
                 </div>
@@ -66,10 +66,10 @@ render_public_page_hero(
 
             <div class="lg:col-span-5 space-y-4">
                 <div class="relative rounded-2xl overflow-hidden border border-brand-border shadow-md">
-                    <img src="/assets/img/school_campus_building.jpg" alt="Oviajul God's Wisdom School Campus" class="w-full h-64 object-cover">
+                    <img src="/assets/img/school_campus_building.jpg" alt="Crestfield College Campus" class="w-full h-64 object-cover">
                     <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 text-white">
                         <p class="text-xs font-semibold">School Campus &amp; Administrative Block</p>
-                        <p class="text-[11px] text-white/80">Dutse Baupma, Abuja</p>
+                        <p class="text-[11px] text-white/80">14 Harmony Avenue, Lagos</p>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
@@ -170,7 +170,7 @@ render_public_page_hero(
         <div class="border-2 border-dashed border-amber-300 rounded-3xl p-8 sm:p-12 bg-amber-50/40 mb-14 text-center">
             <span class="text-xs uppercase tracking-widest font-bold text-brand-darkgold">Our Mission</span>
             <blockquote class="font-serif text-[clamp(20px,2.5vw,28px)] text-brand-blue font-semibold mt-2 mb-3">
-                &ldquo;Oviajul God's Wisdom School is a calling and not a business venture only.&rdquo;
+                &ldquo;Crestfield College is a calling and not a business venture only.&rdquo;
             </blockquote>
             <p class="text-sm text-[#5a6678] max-w-2xl mx-auto">
                 These five mission statements guide our vision, teachers, and daily operations:
@@ -241,10 +241,10 @@ render_public_page_hero(
                 <i class="fas fa-user-tie"></i>
             </div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-brand-darkgold bg-amber-50 px-3 py-1 rounded-full">Proprietors</span>
-            <h3 class="font-serif text-2xl font-bold text-brand-blue mt-3 mb-2">Mr and Mrs Juliana Oviam Ahonsi</h3>
+            <h3 class="font-serif text-2xl font-bold text-brand-blue mt-3 mb-2">Mr and Mrs A. Okafor</h3>
             <p class="text-xs uppercase tracking-widest text-[#5a6678] mb-4">Founders &amp; Proprietors</p>
             <p class="text-sm leading-relaxed text-[#5a6678] max-w-lg mx-auto">
-                Founding Oviajul God's Wisdom School in 2008 as a calling, Mr and Mrs Juliana Oviam Ahonsi have guided hundreds of children through foundational literacy, moral excellence, and academic distinction across Nursery, Primary, and Secondary education.
+                Founding Crestfield College in 2008 as a calling, Mr and Mrs A. Okafor have guided hundreds of children through foundational literacy, moral excellence, and academic distinction across Nursery, Primary, and Secondary education.
             </p>
         </div>
     </div>
@@ -255,7 +255,7 @@ render_public_page_hero(
     <div class="max-w-[1180px] mx-auto px-4 sm:px-6">
         <div class="max-w-2xl mx-auto text-center">
             <div class="w-16 h-16 rounded-full border-2 border-brand-gold bg-white flex items-center justify-center mx-auto mb-6 overflow-hidden">
-                <img src="/assets/img/logo.png" alt="OGWNPS Crest" class="w-[85%] h-[85%] object-contain">
+                <img src="/assets/img/logo.png" alt="CFC Crest" class="w-[85%] h-[85%] object-contain">
             </div>
             <span class="text-xs uppercase tracking-widest font-bold text-brand-darkgold block mb-2">School Motto</span>
             <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-blue mb-8">
@@ -268,7 +268,7 @@ render_public_page_hero(
                 </div>
                 <h4 class="font-serif text-xl font-bold text-brand-blue">The School Anthem</h4>
                 <div class="space-y-4 text-sm text-[#5a6678] italic leading-relaxed max-w-md mx-auto pt-2">
-                    <p>&ldquo;OGWNPS, OGWNPS, great and grand,<br>Citadel of learning in our land.<br>With knowledge, wisdom, and upright ways,<br>We lift your banner high always.&rdquo;</p>
+                    <p>&ldquo;CFC, CFC, great and grand,<br>Citadel of learning in our land.<br>With knowledge, wisdom, and upright ways,<br>We lift your banner high always.&rdquo;</p>
                     <p>&ldquo;Our teachers guide us, strong and true,<br>To build a future, bright and new.<br>In unity and brotherhood,<br>We strive for truth and all that's good.&rdquo;</p>
                 </div>
             </div>
@@ -280,7 +280,7 @@ render_public_page_hero(
 <section class="py-16 bg-brand-light border-t border-brand-border">
     <div class="max-w-[1180px] mx-auto px-4 sm:px-6 text-center">
         <h2 class="font-serif text-[clamp(24px,3vw,34px)] font-bold text-brand-blue mb-4">
-            Join the Oviajul Family
+            Join the Crestfield Family
         </h2>
         <p class="text-[15px] text-[#5a6678] max-w-xl mx-auto mb-8">
             Admissions are ongoing across Nursery, Primary, and Secondary sections. Experience quality, godly education designed for every child.

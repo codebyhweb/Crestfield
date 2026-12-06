@@ -1,7 +1,7 @@
 <?php
 // Note: This file is included by checkMaintenanceMode() in core/functions.php
 // We add a safety fallback for the IDE and standalone viewing
-$school_name = $school_name ?? (function_exists('getSetting') ? getSetting('school_name', 'OGWNPS') : 'OGWNPS');
+$school_name = $school_name ?? (function_exists('getSetting') ? getSetting('school_name', 'CFC') : 'CFC');
 ?>
 <!DOCTYPE html>
 <html lang="en">

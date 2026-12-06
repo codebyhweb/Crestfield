@@ -8,8 +8,8 @@ $siteName    = $identity['name'];
 $schoolAddress = $identity['address'];
 
 // Proprietors: editable in Manage -> Settings -> Landing Page.
-$proprietors   = trim((string) getSetting('landing_proprietors_name', 'Mr and Mrs Juliana Oviam Ahonsi'));
-if ($proprietors === '') { $proprietors = 'Mr and Mrs Juliana Oviam Ahonsi'; }
+$proprietors   = trim((string) getSetting('landing_proprietors_name', 'Mr and Mrs A. Okafor'));
+if ($proprietors === '') { $proprietors = 'Mr and Mrs A. Okafor'; }
 
 // Landing Page content (Manage -> Settings -> Landing Page).
 $heroTitle1    = trim((string) getSetting('landing_hero_title_1', 'Developing the Total Child'));
@@ -241,7 +241,7 @@ include __DIR__ . '/includes/header.php';
                 </h2>
                 
                 <p class="text-[15.5px] leading-relaxed text-[#5a6678]">
-                    <strong><?php echo htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'); ?></strong> was founded on <strong>8th September <?php echo htmlspecialchars($foundedYear !== '' ? $foundedYear : '2008', ENT_QUOTES, 'UTF-8'); ?></strong> by proprietors <strong><?php echo htmlspecialchars($proprietors, ENT_QUOTES, 'UTF-8'); ?></strong> in <?php echo htmlspecialchars($schoolAddress !== '' ? $schoolAddress : 'Dutse Baupma, Abuja', ENT_QUOTES, 'UTF-8'); ?>.
+                    <strong><?php echo htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8'); ?></strong> was founded on <strong>8th September <?php echo htmlspecialchars($foundedYear !== '' ? $foundedYear : '2008', ENT_QUOTES, 'UTF-8'); ?></strong> by proprietors <strong><?php echo htmlspecialchars($proprietors, ENT_QUOTES, 'UTF-8'); ?></strong> in <?php echo htmlspecialchars($schoolAddress !== '' ? $schoolAddress : '14 Harmony Avenue, Lagos', ENT_QUOTES, 'UTF-8'); ?>.
                 </p>
 
                 <p class="text-[15.5px] leading-relaxed text-[#5a6678]">
@@ -271,7 +271,7 @@ include __DIR__ . '/includes/header.php';
             <div class="lg:col-span-6 grid grid-cols-2 gap-4">
                 <div class="space-y-4">
                     <div class="rounded-2xl overflow-hidden shadow border border-[#E6E8EC]">
-                        <img src="/assets/img/school_campus_building.jpg" alt="OGWNPS Campus Building" class="w-full h-56 sm:h-64 object-cover hover:scale-105 transition-transform duration-500">
+                        <img src="/assets/img/school_campus_building.jpg" alt="CFC Campus Building" class="w-full h-56 sm:h-64 object-cover hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="p-4 rounded-xl bg-white border border-[#E6E8EC] shadow-sm">
                         <div class="font-serif text-base font-bold text-brand-blue">Modern Campus</div>

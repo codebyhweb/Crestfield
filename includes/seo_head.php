@@ -130,7 +130,7 @@ if ($seoImageSrc === '' && $identity['logo_src'] !== '') {
 $seoImageAbs = $seoImageSrc !== '' ? seo_absolute_url($seoImageSrc) : '';
 $seoKeywords = $seoKeywords ?? [
     'nursery school Abuja',
-    'primary school Dutse Baupma',
+    'primary school Harmony Avenue',
     'secondary school Abuja',
     'JSS SSS WAEC NECO JAMB',
     'school admission Abuja',

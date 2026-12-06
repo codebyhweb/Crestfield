@@ -61,7 +61,7 @@ $currentTerm    = $activeSess->term ?? getSetting('current_term', 'First Term');
 
 $pageTitle = $pageTitle ?? ($siteName . ' – ' . $schoolMotto);
 
-// Streamlined navigation for OGWNPS (authentic to school offerings)
+// Streamlined navigation for CFC (authentic to school offerings)
 $navItems = [
     'home' => ['label' => 'Home', 'url' => '/'],
     'about' => ['label' => 'About Us', 'url' => '/about'],

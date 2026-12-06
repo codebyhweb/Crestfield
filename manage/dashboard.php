@@ -110,7 +110,7 @@ try {
 require_once 'layout.php';
 render_header("Dashboard");
 
-$siteName       = getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : "Oviajul God's Wisdom School");
+$siteName       = getSetting('school_name', defined('SITE_NAME') ? SITE_NAME : "Crestfield College");
 $adminName      = trim((string) ($_SESSION['admin_name'] ?? 'Super Admin'));
 $currentSession = getSetting('current_session', date('Y') . '/' . (date('Y') + 1));
 $currentTerm    = getSetting('current_term', 'First Term');

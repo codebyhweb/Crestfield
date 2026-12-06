@@ -17,7 +17,7 @@ include __DIR__ . '/includes/header.php';
 render_public_page_hero(
     'Admissions & Enrolment',
     'Admissions at ' . $siteName,
-    'Simple, transparent admission process for Nursery, Primary, and Secondary sections in Dutse Baupma, Abuja.',
+    'Simple, transparent admission process for Nursery, Primary, and Secondary sections in 14 Harmony Avenue, Lagos.',
     [
         ['label' => 'Home', 'url' => '/'],
         ['label' => 'Admissions'],
@@ -54,7 +54,7 @@ render_public_page_hero(
                             <div>
                                 <h4 class="font-bold text-base text-brand-blue mb-1">Submit Application</h4>
                                 <p class="text-sm text-[#5a6678] leading-relaxed">
-                                    Fill out the online application form or visit the school administrative office in Dutse Baupma to obtain an enrolment package.
+                                    Fill out the online application form or visit the school administrative office in Harmony Avenue to obtain an enrolment package.
                                 </p>
                             </div>
                         </div>
@@ -220,7 +220,7 @@ render_public_page_hero(
                 <div class="border border-brand-border rounded-3xl p-6 sm:p-8 bg-brand-light">
                     <h4 class="font-serif text-base font-bold text-brand-blue mb-3">Admission Inquiries</h4>
                     <p class="text-xs text-[#5a6678] leading-relaxed mb-4">
-                        Visit us at Dutse Baupma, Abuja, or speak directly with our admissions desk:
+                        Visit us at 14 Harmony Avenue, Lagos, or speak directly with our admissions desk:
                     </p>
                     <div class="space-y-3 text-xs text-[#5a6678]">
                         <div class="flex items-center gap-2">

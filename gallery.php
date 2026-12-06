@@ -12,7 +12,7 @@ include __DIR__ . '/includes/header.php';
 render_public_page_hero(
     'School Moments & Campus Life',
     'Photo Gallery',
-    'A genuine look at our classrooms, pupils, students, assembly devotions, and campus in Dutse Baupma, Abuja.',
+    'A genuine look at our classrooms, pupils, students, assembly devotions, and campus in 14 Harmony Avenue, Lagos.',
     [
         ['label' => 'Home', 'url' => '/'],
         ['label' => 'Gallery'],
@@ -41,7 +41,7 @@ $photos = [
     [
         'src' => '/assets/img/school_campus_building.jpg',
         'title' => 'Campus & Administrative Block',
-        'caption' => 'The main school premises and administrative facility in Dutse Baupma, Abuja.',
+        'caption' => 'The main school premises and administrative facility in 14 Harmony Avenue, Lagos.',
         'tag' => 'Campus'
     ],
     [
@@ -72,7 +72,7 @@ $photos = [
                 Authentic Moments
             </span>
             <h2 class="font-serif text-[clamp(26px,3vw,38px)] font-bold text-brand-blue leading-tight mb-4">
-                Life at Oviajul God's Wisdom School
+                Life at Crestfield College
             </h2>
             <p class="text-[15.5px] leading-relaxed text-[#5a6678]">
                 Capturing real moments of devotion, classroom engagement, fellowship, and academic determination.

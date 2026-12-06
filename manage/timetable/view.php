@@ -363,7 +363,7 @@ foreach($entries as $e) { $grid[$e->slot_id][$e->day_of_week] = $e; }
                  </div>
                 <div>
                     <div class="text-[10px] font-semibold text-slate-900 tracking-wider leading-none">Verified</div>
-                    <div class="text-[9px] text-slate-500 mt-1.5 font-medium tracking-tighter">Generated via <?php echo htmlspecialchars(getSetting('school_short_name', 'OGWNPS'), ENT_QUOTES, 'UTF-8'); ?> Institutional Logistics </div>
+                    <div class="text-[9px] text-slate-500 mt-1.5 font-medium tracking-tighter">Generated via <?php echo htmlspecialchars(getSetting('school_short_name', 'CFC'), ENT_QUOTES, 'UTF-8'); ?> Institutional Logistics </div>
                 </div>
             </div>
             <div class="text-right">

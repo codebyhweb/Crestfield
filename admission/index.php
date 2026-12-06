@@ -4,7 +4,7 @@ require_once __DIR__ . '/../includes/split_layout.php';
 
 $activeSess     = getActiveSession();
 $currentSession = $activeSess->name ?? getSetting('current_session', date('Y') . '/' . (date('Y') + 1));
-$schoolAdmEmail = getSetting('school_admissions_email', getSetting('school_email', 'admissions@hwebschool.com'));
+$schoolAdmEmail = getSetting('school_admissions_email', getSetting('school_email', 'admissions@crestfield.com'));
 $schoolPhone    = getSetting('school_phone', '+234 800 HWEB SCH');
 $heroSub        = getSetting('landing_hero_subtitle', 'Where academic excellence meets character development. Providing a world-class education rooted in strong values, preparing students for global success.');
 

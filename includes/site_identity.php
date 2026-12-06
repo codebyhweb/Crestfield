@@ -50,16 +50,16 @@ if (!function_exists('site_identity')) {
             return $value;
         };
 
-        $name = $setting('school_name', $env('SCHOOL_NAME', defined('SITE_NAME') ? SITE_NAME : "Oviajul God's Wisdom School"));
+        $name = $setting('school_name', $env('SCHOOL_NAME', defined('SITE_NAME') ? SITE_NAME : "Crestfield College"));
 
-        $shortName = $setting('school_short_name', $env('SCHOOL_SHORT_NAME', 'OGWNPS'));
+        $shortName = $setting('school_short_name', $env('SCHOOL_SHORT_NAME', 'CFC'));
         if ($shortName === '' || strlen($shortName) > 20) {
-            $shortName = 'OGWNPS';
+            $shortName = 'CFC';
         }
 
         $motto = $setting('school_motto', $env('SCHOOL_MOTTO', 'God gives wisdom we impact lives together'));
 
-        $addressRaw = $setting('school_address', $env('SCHOOL_ADDRESS', 'Dutse Baupma, Abuja, Nigeria'));
+        $addressRaw = $setting('school_address', $env('SCHOOL_ADDRESS', '14 Harmony Avenue, Lagos, Nigeria'));
         $addressLines = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n|,/', $addressRaw)), static function ($line) {
             return $line !== '';
         }));
@@ -147,7 +147,7 @@ if (!function_exists('site_phone_links')) {
      * Every distinct phone number stored for the school, ready for display.
      *
      * Numbers are split on , ; / | so a single field can hold several lines.
-     * A value that is not dialable (e.g. a leftover "+234 800 OGWNPS"
+     * A value that is not dialable (e.g. a leftover "+234 800 CFC"
      * placeholder) is still shown as plain text — hiding it would make the
      * footer look broken if that is the only number the school has saved.
      *

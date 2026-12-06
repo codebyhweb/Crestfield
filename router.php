@@ -1,6 +1,6 @@
 <?php 
 /**
- * OGWNPS Institutional Router
+ * CFC Institutional Router
  * Purpose: Emulate .htaccess for PHP Built-in Server (php -S)
  */
 

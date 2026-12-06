@@ -38,12 +38,12 @@ if (!function_exists('portal_shell_theme')) {
         $isLight     = isLightColor($primary);
         $secIsLight  = isLightColor($secondary);
 
-        $defaultSiteName = defined('SITE_NAME') ? SITE_NAME : "Oviajul God's Wisdom School";
+        $defaultSiteName = defined('SITE_NAME') ? SITE_NAME : "Crestfield College";
         $siteName      = trim((string) getSetting('school_name', $defaultSiteName));
         $schoolMotto   = trim((string) getSetting('school_motto', 'God gives wisdom we impact lives together'));
         $schoolEmail   = trim((string) getSetting('school_email', ''));
         $schoolPhone   = trim((string) getSetting('school_phone', ''));
-        $schoolAddress = trim((string) getSetting('school_address', 'Dutse Baupma, Abuja'));
+        $schoolAddress = trim((string) getSetting('school_address', '14 Harmony Avenue, Lagos'));
         $schoolLevel   = function_exists('getSchoolLevel')
             ? trim((string) getSchoolLevel())
             : trim((string) getSetting('school_level', 'Nursery & Primary'));

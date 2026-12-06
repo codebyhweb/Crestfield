@@ -15,7 +15,7 @@ include __DIR__ . '/includes/header.php';
 render_public_page_hero(
     'Contact & Campus Location',
     'Get in Touch with Us',
-    'We are here to assist with admissions, campus visits, and academic inquiries in Dutse Baupma, Abuja.',
+    'We are here to assist with admissions, campus visits, and academic inquiries in 14 Harmony Avenue, Lagos.',
     [
         ['label' => 'Home', 'url' => '/'],
         ['label' => 'Contact Us'],

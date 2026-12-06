@@ -283,7 +283,7 @@ render_header('Payment Settings');
                 <div>
                     <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-1.5">Account name</label>
                     <input type="text" name="school_account_name" value="<?php echo htmlspecialchars($accountName, ENT_QUOTES, 'UTF-8'); ?>"
-                           placeholder="e.g. Oviajul God's Wisdom School Ltd"
+                           placeholder="e.g. Crestfield College Ltd"
                            class="w-full h-[44px] bg-[#f8fafc] border border-[#E6E8EC] rounded-xl px-3 text-[13px] outline-none focus:border-brand-blue focus:bg-white">
                 </div>
                 <div>
