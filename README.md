@@ -41,7 +41,7 @@ crestfield/
 ## Getting Started
 
 ```bash
-git clone https://github.com/codebyhweb/crestfield
+git clone https://github.com/codebyhweb/Crestfield
 ```
 
 ```
