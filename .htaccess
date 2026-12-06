@@ -1,0 +1,286 @@
+RewriteEngine On
+
+# ---------------------------------------------------------------------------
+# PHP input limits for bulk mark sheets.
+#
+# `max_input_vars` defaults to 1000 and is PHP_INI_PERDIR — it CANNOT be raised
+# with ini_set() at runtime. A master scoresheet posts roster × subjects ×
+# score-columns (e.g. 24 learners × 18 subjects × 3 = 1,296 fields); everything
+# past 1000 is silently discarded, so the saver received only ~333 rows and the
+# SQL bind count no longer matched. Symptom: "Sync says success but nothing is
+# saved." Raise it here (and in the PHP ini for non-Apache hosts).
+# ---------------------------------------------------------------------------
+<IfModule mod_php.c>
+    php_value max_input_vars 20000
+</IfModule>
+<IfModule mod_php7.c>
+    php_value max_input_vars 20000
+</IfModule>
+<IfModule mod_php8.c>
+    php_value max_input_vars 20000
+</IfModule>
+<IfModule lsapi_module>
+    php_value max_input_vars 20000
+</IfModule>
+
+
+# ---------------------------------------------------------------------------
+# SECURITY: block direct access to secrets, logs, schema dumps and data files.
+# Must come before any rewrite so these can never be served.
+# ---------------------------------------------------------------------------
+<FilesMatch "^\.(env|env\..*|git.*|htaccess|htpasswd|hwebsync\.json)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "(^\.env|\.log$|^error_log\.txt$|\.sql$|\.tar\.gz$|\.zip$|\.bak$|\.old$|\.orig$|\.save$|^composer\.(json|lock)$|^package(-lock)?\.json$)">
+    Require all denied
+</FilesMatch>
+
+# Never serve dotfiles anywhere in the tree
+<IfModule mod_rewrite.c>
+    RewriteRule "(^|/)\.(?!well-known)" - [F,L]
+</IfModule>
+
+# Block internal data/dump files that live inside core/
+<IfModule mod_rewrite.c>
+    RewriteRule ^core/.*\.(json|sql|txt|log|md|sample|bak|old)$ - [F,L,NC]
+</IfModule>
+
+# Internal library code and templates are never web endpoints.
+# (PHP is only executed when included by a portal page.)
+<IfModule mod_rewrite.c>
+    RewriteRule ^core/ - [F,L]
+    RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# Never allow executable files inside the uploads directory.
+<IfModule mod_rewrite.c>
+    RewriteRule ^uploads/.*\.(php|phtml|php3|php4|php5|php7|phps|pht|phar|cgi|pl|py|sh|asp|aspx|jsp)$ - [F,L,NC]
+</IfModule>
+
+# Security Headers & Content Security Policy.
+# NOTE: the application also emits these from core/Security.php (security_headers()).
+# This block is a defence-in-depth fallback for static files that bypass PHP.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://ui-avatars.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://unpkg.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; form-action 'self' https://checkout.paystack.com https://standard.paystack.co https://paystack.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+</IfModule>
+
+# Mime Types for Icons & Assets
+<IfModule mod_mime.c>
+    AddType image/x-icon .ico
+    AddType image/png .png
+    AddType image/svg+xml .svg
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# SEO: crawler endpoints + private surfaces must never be indexed.
+# .env points the domain at the live host, so these are the production rules.
+# ---------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    # Virtual crawl files served by PHP (kept in sync with core/robot_routes.php)
+    RewriteRule ^robots\.txt$ robots.php [L]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+# Defence in depth: even if a portal URL is linked/redirected, crawlers and AI
+# agents are told not to index, follow, archive or snippet it. Public pages
+# override this in PHP (includes/seo_head.php emits its own robots meta tag).
+<IfModule mod_headers.c>
+    <If "%{REQUEST_URI} =~ m#^/(manage|staff|student|parent|api|ajax|core|includes|uploads|_db_backups)(/|$)#">
+        Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
+    </If>
+    # Portal entry points and internals
+    <FilesMatch "^(login|logout|claim|migrate|maintenance|error_log)\.(php|txt)$">
+        Header always set X-Robots-Tag "noindex, nofollow, noarchive, nosnippet"
+    </FilesMatch>
+</IfModule>
+
+# Merged & Redirected Legacy Pages (301 Permanent Redirect)
+RewriteRule ^vision-mission/?$ /about#mission [R=301,L,NE]
+RewriteRule ^history/?$ /about#history [R=301,L,NE]
+RewriteRule ^leadership/?$ /about#leadership [R=301,L,NE]
+RewriteRule ^anthem/?$ /about#anthem [R=301,L,NE]
+RewriteRule ^benefits/?$ /about [R=301,L]
+RewriteRule ^testimonials/?$ /about [R=301,L]
+RewriteRule ^facilities/?$ /about [R=301,L]
+RewriteRule ^faculty/?$ /about [R=301,L]
+RewriteRule ^academic-experience/?$ /academics [R=301,L]
+RewriteRule ^programmes(/.*)?$ /academics [R=301,L]
+RewriteRule ^eligibility/?$ /admission#eligibility [R=301,L,NE]
+RewriteRule ^fees/?$ /admission#fees [R=301,L,NE]
+RewriteRule ^(news|blog|events)/?$ /about [R=301,L]
+RewriteRule ^calendar/?$ /academics [R=301,L]
+RewriteRule ^downloads/?$ /admission [R=301,L]
+RewriteRule ^faq/?$ /admission#faq [R=301,L,NE]
+RewriteRule ^portals/?$ / [R=301,L]
+
+# RESTful Dynamic Entity Routes
+# Manage Students
+RewriteRule ^manage/students/view/([^/]+)/?$ manage/students/view.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/students/view/?$ manage/students/view.php [QSA,L]
+RewriteRule ^manage/students/print/([^/]+)/?$ manage/students/print.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/students/print/?$ manage/students/print.php [QSA,L]
+RewriteRule ^manage/students/roster-pdf/?$ manage/students/roster-pdf.php [QSA,L]
+RewriteRule ^manage/students/import/?$ manage/students/import.php [QSA,L]
+RewriteRule ^manage/students/add/?$ manage/students/add.php [QSA,L]
+RewriteRule ^manage/students/edit/([^/]+)/?$ manage/students/edit.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/students/edit/?$ manage/students/edit.php [QSA,L]
+RewriteRule ^manage/students/delete/([^/]+)/?$ manage/students/delete.php?uuid=$1 [QSA,L]
+
+# Manage Staff
+RewriteRule ^manage/staff/view/([^/]+)/?$ manage/staff/view.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/staff/view/?$ manage/staff/view.php [QSA,L]
+RewriteRule ^manage/staff/edit/([^/]+)/?$ manage/staff/edit.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/staff/edit/?$ manage/staff/edit.php [QSA,L]
+RewriteRule ^manage/staff-view/([^/]+)/?$ manage/staff-view.php?uuid=$1 [QSA,L]
+
+# Manage Attendance History
+RewriteRule ^manage/attendance/student-history/([^/]+)/?$ manage/attendance/student-history.php?uuid=$1 [QSA,L]
+
+# Manage Academic Materials
+RewriteRule ^manage/academics/material-edit/([^/]+)/?$ manage/academics/material-edit.php?uuid=$1 [QSA,L]
+
+# Manage Finance Receipts & Ledgers
+RewriteRule ^manage/finance/receipt/([^/]+)/?$ manage/finance/receipt.php?no=$1 [QSA,L]
+
+# Manage Results (class reports, scoresheets, domains, report cards)
+RewriteRule ^manage/results/class-reports/([^/]+)/?$ manage/results/class-reports.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/results/print-cards/([^/]+)/?$ manage/results/print-cards.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/results/view-class/([^/]+)/?$ manage/results/view-class.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/results/class-settings/([^/]+)/?$ manage/results/class-settings.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/results/show/([^/]+)/?$ manage/results/show.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/results/view/([^/]+)/?$ manage/results/show.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/results/domains/([^/]+)/([^/]+)/?$ manage/results/domains.php?uuid=$1&student_id=$2 [QSA,L]
+RewriteRule ^manage/results/domains/([^/]+)/?$ manage/results/domains.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/results/view-report/([^/]+)/([^/]+)/?$ manage/results/view-report.php?uuid=$1&student_id=$2 [QSA,L]
+RewriteRule ^manage/results/view-report/([^/]+)/?$ manage/results/view-report.php?uuid=$1 [QSA,L]
+
+# Manage Attendance (take / view by class uuid)
+RewriteRule ^manage/attendance/take/([^/]+)/?$ manage/attendance/take.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/attendance/view/([^/]+)/?$ manage/attendance/view.php?uuid=$1 [QSA,L]
+
+# Manage Timetable
+RewriteRule ^manage/timetable/edit/([^/]+)/?$ manage/timetable/edit.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/timetable/view/([^/]+)/?$ manage/timetable/view.php?uuid=$1 [QSA,L]
+RewriteRule ^manage/timetable/teacher-view/([^/]+)/?$ manage/timetable/teacher-view.php?id=$1 [QSA,L]
+
+# Manage Academics / Subjects
+RewriteRule ^manage/academics/class-subjects/([^/]+)/?$ manage/academics/class-subjects.php?uuid=$1 [QSA,L]
+
+# Manage Finance Ledger
+RewriteRule ^manage/finance/view-ledger/([^/]+)/?$ manage/finance/view-ledger.php?id=$1 [QSA,L]
+
+# Manage Announcements
+RewriteRule ^manage/announcements/edit/([^/]+)/?$ manage/announcements/edit.php?id=$1 [QSA,L]
+RewriteRule ^manage/announcements/delete/([^/]+)/?$ manage/announcements/delete.php?id=$1 [QSA,L]
+
+# Student Claim Routes
+RewriteRule ^student/claim/?$ student/claim.php [QSA,L]
+RewriteRule ^student/auth/claim/?$ student/claim.php [QSA,L]
+
+# Student Portal Academics
+RewriteRule ^student/academics/assignment_detail/([^/]+)/?$ student/academics/assignment_detail.php?id=$1 [QSA,L]
+RewriteRule ^student/academics/assignment_submit/([^/]+)/?$ student/academics/assignment_submit.php?id=$1 [QSA,L]
+RewriteRule ^student/academics/result_detail/([^/]+)/?$ student/academics/result_detail.php?id=$1 [QSA,L]
+RewriteRule ^student/academics/timetable/([^/]+)/?$ student/academics/timetable.php?id=$1 [QSA,L]
+RewriteRule ^student/academics/session_detail/([^/]+)/?$ student/academics/session_detail.php?id=$1 [QSA,L]
+
+# Student Portal Communication & Finance
+RewriteRule ^student/communication/announcement_view/([^/]+)/?$ student/communication/announcement_view.php?id=$1 [QSA,L]
+RewriteRule ^student/communication/composer/([^/]+)/?$ student/communication/composer.php?to=$1 [QSA,L]
+RewriteRule ^student/finance/receipt_view/([^/]+)/?$ student/finance/receipt_view.php?uuid=$1 [QSA,L]
+
+# Student Wallet — actions and Paystack return URL must never be "pretty-printed"
+# into query-string routes; the callback needs the real reference preserved.
+RewriteRule ^student/finance/wallet/action/?$ student/finance/wallet-action.php [QSA,L]
+RewriteRule ^student/finance/deposit/callback/?$ student/finance/deposit-callback.php [QSA,L]
+RewriteRule ^student/finance/pay/action/?$ student/finance/pay-action.php [QSA,L]
+RewriteRule ^student/finance/pay/callback/?$ student/finance/pay-callback.php [QSA,L]
+
+# Paystack webhook (server-to-server). CSRF-exempt in core/Security.php.
+RewriteRule ^paystack/webhook/?$ paystack/webhook.php [QSA,L]
+
+# Parent Portal Detail Routes
+RewriteRule ^parent/academics/assignments/([^/]+)/?$ parent/academics/assignment_view.php?id=$1 [QSA,L]
+RewriteRule ^parent/communication/messages/([^/]+)/?$ parent/communication/conversation.php?id=$1 [QSA,L]
+
+# ---------------------------------------------------------------------------
+# CANONICAL UUID-IN-PATH ROUTES (query strings are no longer generated).
+# The application links /staff/academics/class/view/<uuid>, /parent/child/<uuid>/…
+# The uuid is the URL identity; the page resolves it to a row with
+# resolveClassId() / resolveSubjectId() / resolveUuidId(). A numeric id or a
+# class name is still accepted so old bookmarks keep working.
+# ---------------------------------------------------------------------------
+
+# --- Staff portal ---
+RewriteRule ^staff/academics/class/view/([^/]+)/?$ staff/academics/class-view.php?class_name=$1 [QSA,L]
+RewriteRule ^staff/academics/subject/view/([^/]+)/?$ staff/academics/subject-view.php?id=$1 [QSA,L]
+RewriteRule ^staff/academics/performance/view/([^/]+)/([^/]+)/?$ staff/academics/performance.php?subject_id=$1&class_id=$2 [QSA,L]
+RewriteRule ^staff/academics/assessment/entry/([^/]+)/([^/]+)/?$ staff/academics/assessment-entry.php?class_id=$1&subject_id=$2 [QSA,L]
+RewriteRule ^staff/academics/lesson/log/([^/]+)/([^/]+)/?$ staff/academics/lesson-log.php?class_id=$1&subject_id=$2 [QSA,L]
+RewriteRule ^staff/results/entry/([^/]+)/([^/]+)/?$ staff/results/entry.php?class_name=$1&subject_id=$2 [QSA,L]
+RewriteRule ^staff/results/report-card/([^/]+)/?$ staff/results/report-card.php?student=$1 [QSA,L]
+RewriteRule ^staff/attendance/class/([^/]+)/?$ staff/attendance/index.php?class_name=$1 [QSA,L]
+RewriteRule ^staff/announcements/view/([^/]+)/?$ staff/announcements/view.php?id=$1 [QSA,L]
+RewriteRule ^staff/materials/submissions/([^/]+)/?$ staff/materials/submissions.php?id=$1 [QSA,L]
+RewriteRule ^staff/materials/grade/([^/]+)/?$ staff/materials/grade.php?submission_id=$1 [QSA,L]
+RewriteRule ^staff/students/my-students/?$ staff/students/my-students.php [QSA,L]
+RewriteRule ^staff/students/view/([^/]+)/?$ staff/students/view.php?id=$1 [QSA,L]
+RewriteRule ^staff/students/edit/([^/]+)/?$ staff/students/edit.php?student=$1 [QSA,L]
+RewriteRule ^staff/profile/vault/delete/([^/]+)/?$ staff/profile/vault.php?delete=$1 [QSA,L]
+
+# --- Student portal ---
+RewriteRule ^student/academics/assignment/submit/([^/]+)/?$ student/academics/assignment_submit.php?id=$1 [QSA,L]
+RewriteRule ^student/academics/assignment/([^/]+)/?$ student/academics/assignment_detail.php?id=$1 [QSA,L]
+RewriteRule ^student/academics/result/([^/]+)/?$ student/academics/result_detail.php?id=$1 [QSA,L]
+RewriteRule ^student/academics/session/([^/]+)/?$ student/academics/session_detail.php?id=$1 [QSA,L]
+RewriteRule ^student/communication/announcement/([^/]+)/?$ student/communication/announcement_view.php?id=$1 [QSA,L]
+
+# --- Parent portal (child-centric) ---
+RewriteRule ^parent/child/([^/]+)/results/?$ parent/academics/results.php?sid=$1 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/result/([^/]+)/?$ parent/academics/result_detail.php?sid=$1&id=$2 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/report-card/?$ parent/academics/report_card.php?sid=$1 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/attendance/?$ parent/academics/attendance.php?sid=$1 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/timetable/?$ parent/academics/timetable.php?sid=$1 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/session/([^/]+)/?$ parent/academics/session_detail.php?sid=$1&id=$2 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/assignments/?$ parent/academics/assignments.php?sid=$1 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/assignment/([^/]+)/?$ parent/academics/assignment_view.php?sid=$1&id=$2 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/materials/?$ parent/academics/materials.php?sid=$1 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/analytics/?$ parent/academics/analytics.php?sid=$1 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/fees/?$ parent/finance/registry.php?sid=$1 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/fee/([^/]+)/?$ parent/finance/view_structure.php?sid=$1&id=$2 [QSA,L]
+# Fee payment endpoints (must come BEFORE the generic /child/<sid>/pay rule).
+RewriteRule ^parent/finance/pay/action/?$ parent/finance/pay-action.php [QSA,L]
+RewriteRule ^parent/finance/pay/callback/?$ parent/finance/pay-callback.php [QSA,L]
+RewriteRule ^parent/results/card-buy/?$ parent/results/card-buy.php [QSA,L]
+RewriteRule ^parent/child/([^/]+)/pay/([^/]+)/?$ parent/finance/payment.php?sid=$1&id=$2 [QSA,L]
+RewriteRule ^parent/child/([^/]+)/?$ parent/view_child.php?id=$1 [QSA,L]
+RewriteRule ^parent/receipt/([^/]+)/?$ parent/finance/receipt_view.php?uuid=$1 [QSA,L]
+RewriteRule ^parent/communication/messages/([^/]+)/?$ parent/communication/conversation.php?id=$1 [QSA,L]
+
+# Admin impersonation (view-as). One controller serves start + stop.
+RewriteRule ^manage/impersonate/stop/?$ manage/impersonate/index.php?action=stop [QSA,L]
+RewriteRule ^manage/impersonate/(student|parent|staff)/?$ manage/impersonate/index.php?portal=$1 [QSA,L]
+RewriteRule ^manage/impersonate/(student|parent|staff)/([^/]+)/?$ manage/impersonate/index.php?portal=$1&id=$2 [QSA,L]
+
+# Fallback 4-segment route: manage/<module>/<action>/<uuid>/<extra> (kept AFTER the explicit rules above)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^manage/([^/]+)/([^/]+)/([^/]+)/([^/]+)/?$ manage/$1/$2.php?uuid=$3&extra=$4 [QSA,L]
+
+# Fallback 3-segment route: manage/<module>/<action>/<uuid>
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^manage/([^/]+)/([^/]+)/([^/]+)/?$ manage/$1/$2.php?uuid=$3 [QSA,L]
+
+# Remove .php from URL
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Custom Error Pages
+ErrorDocument 404 /404
+ErrorDocument 500 /500

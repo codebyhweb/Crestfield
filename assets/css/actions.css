@@ -1,0 +1,124 @@
+/* Action Buttons Loading & Disabled States */
+.btn-loading,
+button.is-loading,
+button[aria-busy="true"],
+a.is-loading {
+    position: relative !important;
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+    opacity: 0.75 !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    transition: opacity 0.2s ease, transform 0.2s ease !important;
+}
+
+.btn-spinner {
+    display: inline-block !important;
+    width: 1.15em !important;
+    height: 1.15em !important;
+    border: 2px solid currentColor !important;
+    border-right-color: transparent !important;
+    border-radius: 50% !important;
+    animation: btn-spin 0.65s linear infinite !important;
+    vertical-align: -0.15em !important;
+    flex-shrink: 0 !important;
+}
+
+@keyframes btn-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+button:disabled,
+button[disabled],
+.btn:disabled,
+.btn[disabled],
+[aria-disabled="true"] {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* Automatic input icon clearance protection */
+.relative:has(> [data-lucide].left-3) > input,
+.relative:has(> [data-lucide].left-4) > input,
+.relative:has(> svg.left-3) > input,
+.relative:has(> svg.left-4) > input,
+.relative:has(> i.left-3) > input,
+.relative:has(> i.left-4) > input,
+.relative:has(> .absolute.left-3) > input,
+.relative:has(> .absolute.left-4) > input,
+.relative:has(> .absolute.left-0) > input,
+.relative:has(> .absolute.inset-y-0.left-0) > input,
+.relative > [data-lucide].left-3 ~ input,
+.relative > [data-lucide].left-4 ~ input,
+.relative > svg.left-3 ~ input,
+.relative > svg.left-4 ~ input,
+.relative > i.left-3 ~ input,
+.relative > i.left-4 ~ input,
+.relative > .absolute.left-3 ~ input,
+.relative > .absolute.left-4 ~ input,
+.relative > .absolute.left-0 ~ input,
+.relative > .absolute.inset-y-0.left-0 ~ input,
+.relative > input:has(~ [data-lucide].left-3),
+.relative > input:has(~ [data-lucide].left-4),
+.relative > input:has(~ svg.left-3),
+.relative > input:has(~ svg.left-4),
+.relative > input:has(~ i.left-3),
+.relative > input:has(~ i.left-4) {
+    padding-left: 3.25rem !important; /* 52px */
+}
+
+.relative:has(> [data-lucide].left-5) > input,
+.relative:has(> svg.left-5) > input,
+.relative:has(> i.left-5) > input,
+.relative:has(> .absolute.left-5) > input,
+.relative > [data-lucide].left-5 ~ input,
+.relative > svg.left-5 ~ input,
+.relative > i.left-5 ~ input,
+.relative > .absolute.left-5 ~ input,
+.relative > input:has(~ [data-lucide].left-5),
+.relative > input:has(~ svg.left-5),
+.relative > input:has(~ i.left-5) {
+    padding-left: 3.75rem !important; /* 60px */
+}
+
+.relative:has(> [data-lucide].right-3) > input,
+.relative:has(> [data-lucide].right-4) > input,
+.relative:has(> svg.right-3) > input,
+.relative:has(> svg.right-4) > input,
+.relative:has(> i.right-3) > input,
+.relative:has(> i.right-4) > input,
+.relative:has(> .absolute.right-3) > input,
+.relative:has(> .absolute.right-4) > input,
+.relative > [data-lucide].right-3 ~ input,
+.relative > [data-lucide].right-4 ~ input,
+.relative > svg.right-3 ~ input,
+.relative > svg.right-4 ~ input,
+.relative > i.right-3 ~ input,
+.relative > i.right-4 ~ input,
+.relative > input:has(~ [data-lucide].right-3),
+.relative > input:has(~ [data-lucide].right-4),
+.relative > input:has(~ svg.right-3),
+.relative > input:has(~ svg.right-4),
+.relative > input:has(~ i.right-3),
+.relative > input:has(~ i.right-4) {
+    padding-right: 3rem !important; /* 48px */
+}
+
+.relative > [data-lucide].absolute,
+.relative > svg.lucide.absolute,
+.relative > i.absolute,
+.relative > .absolute > [data-lucide],
+.relative > .absolute > svg.lucide,
+.relative > .absolute > i {
+    z-index: 10 !important;
+    pointer-events: none !important;
+}
+
